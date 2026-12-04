@@ -1,0 +1,8 @@
+.next
+node_modules
+pnpm-lock.yaml
+src/app/site.css
+src/components/art.tsx
+src/content/icons.tsx
+src/content/home.ts
+src/content/pages.ts

@@ -1,0 +1,17 @@
+/*
+ * Tailwind v4 without Preflight: the site stylesheet (site.css) carries the original
+ * reset and design, so Preflight would change spacing and headings.
+ * Utilities are layered above site.css so Tailwind classes can still override it.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./site.css" layer(base);
+
+@theme {
+  --color-brand: #4f308a;
+  --color-brand-2: #7a5ad0;
+  --color-accent: #ef9f27;
+  --color-cream: #f1efe8;
+  --color-ink: #2b1850;
+}

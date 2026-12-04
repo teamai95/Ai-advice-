@@ -1,0 +1,11 @@
+# Netlify auto-detects Next.js and installs its runtime. pnpm comes from the
+# "packageManager" field in package.json.
+[build]
+  command = "pnpm build"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Deploy previews are created per pull request once the GitHub repo is connected
+# (Site configuration > Build & deploy > Continuous deployment > Deploy Previews).
+
