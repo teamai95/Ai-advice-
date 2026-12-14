@@ -9,11 +9,18 @@ import { useForm } from "react-hook-form";
 import { submitEnquiry } from "@/app/actions";
 import { enquirySchema, type EnquiryInput } from "@/lib/schema";
 import { serviceOptions, site } from "@/lib/site";
+import type { ContactConfig } from "@/content/types";
 import { CalendlyDialog } from "./calendly-dialog";
 
 type Status = { type: "idle" } | { type: "ok" | "error"; text: string };
 
-export function ContactForm({ defaultService }: { defaultService?: string }) {
+export function ContactForm({
+  form,
+  defaultService,
+}: {
+  form: ContactConfig["form"];
+  defaultService?: string;
+}) {
   const reduce = useReducedMotion();
   const [status, setStatus] = useState<Status>({ type: "idle" });
   const [pending, start] = useTransition();
@@ -22,6 +29,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
     handleSubmit,
     reset,
     setValue,
+    setError,
     formState: { errors },
   } = useForm<EnquiryInput>({
     resolver: zodResolver(enquirySchema),
@@ -32,7 +40,11 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
       company: "",
       subject: (serviceOptions as readonly string[]).includes(defaultService ?? "")
         ? (defaultService as EnquiryInput["subject"])
-        : undefined,
+        : form.serviceLabel
+          ? undefined
+          : "Not sure yet",
+      goal: "",
+      consent: false,
       message: "",
       website: "",
     },
@@ -40,6 +52,11 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
 
   const onSubmit = handleSubmit(
     (data) => {
+      if (form.consent && !data.consent) {
+        setError("consent", { message: "Please tick the box to continue" });
+        setStatus({ type: "error", text: "Please complete the highlighted fields." });
+        return;
+      }
       setStatus({ type: "idle" });
       start(async () => {
         try {
@@ -86,8 +103,8 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
           <path d="M15 3a6 6 0 0 1 6 6M15 6.5a2.5 2.5 0 0 1 2.5 2.5" />
         </svg>
       </div>
-      <h3 className="ft">Book Your Free Strategy Call</h3>
-      <p className="fs">Tell us what you want to automate and we’ll come back with next steps.</p>
+      <h3 className="ft">{form.title}</h3>
+      {form.sub ? <p className="fs">{form.sub}</p> : null}
 
       <div className="fld">
         <label htmlFor="n">Name</label>
@@ -99,54 +116,88 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
           {...register("name")}
         />
       </div>
-      <div className="f2">
-        <div className="fld">
-          <label htmlFor="ph">Phone (with country code)</label>
-          <input id="ph" type="tel" autoComplete="tel" {...register("phone")} />
-        </div>
-        <div className="fld">
-          <label htmlFor="e">Business email</label>
-          <input
-            id="e"
-            type="email"
-            autoComplete="email"
-            className={err("email")}
-            aria-invalid={!!errors.email}
-            {...register("email")}
-          />
-        </div>
-      </div>
-      <div className="f2">
-        <div className="fld">
-          <label htmlFor="c">Company name</label>
-          <input id="c" autoComplete="organization" {...register("company")} />
-        </div>
-        <div className="fld">
-          <label htmlFor="s">Service</label>
-          <select
-            id="s"
-            className={err("subject")}
-            aria-invalid={!!errors.subject}
-            {...register("subject")}
-          >
-            <option value="">Select</option>
-            {serviceOptions.map((o) => (
-              <option key={o}>{o}</option>
-            ))}
-          </select>
-        </div>
-      </div>
+      {form.phoneLabel ? (
+        <>
+          <div className="f2">
+            <div className="fld">
+              <label htmlFor="ph">{form.phoneLabel}</label>
+              <input id="ph" type="tel" autoComplete="tel" {...register("phone")} />
+            </div>
+            <div className="fld">
+              <label htmlFor="e">{form.emailLabel}</label>
+              <input
+                id="e"
+                type="email"
+                autoComplete="email"
+                className={err("email")}
+                aria-invalid={!!errors.email}
+                {...register("email")}
+              />
+            </div>
+          </div>
+          <div className="f2">
+            <div className="fld">
+              <label htmlFor="c">{form.companyLabel}</label>
+              <input id="c" autoComplete="organization" {...register("company")} />
+            </div>
+            <div className="fld">
+              <label htmlFor="s">{form.serviceLabel}</label>
+              <select
+                id="s"
+                className={err("subject")}
+                aria-invalid={!!errors.subject}
+                {...register("subject")}
+              >
+                <option value="">Select</option>
+                {serviceOptions.map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="f2">
+            <div className="fld">
+              <label htmlFor="e">{form.emailLabel}</label>
+              <input
+                id="e"
+                type="email"
+                autoComplete="email"
+                className={err("email")}
+                aria-invalid={!!errors.email}
+                {...register("email")}
+              />
+            </div>
+            <div className="fld">
+              <label htmlFor="c">{form.companyLabel}</label>
+              <input id="c" autoComplete="organization" {...register("company")} />
+            </div>
+          </div>
+          <div className="fld">
+            <label htmlFor="g">{form.goalLabel}</label>
+            <input id="g" {...register("goal")} />
+          </div>
+        </>
+      )}
       <div className="fld">
-        <label htmlFor="m">Message</label>
+        <label htmlFor="m">{form.messageLabel}</label>
         <textarea
           id="m"
           rows={4}
-          placeholder="Tell us what you want to automate..."
+          placeholder={form.messagePlaceholder}
           className={err("message")}
           aria-invalid={!!errors.message}
           {...register("message")}
         />
       </div>
+      {form.consent ? (
+        <label className={`consent ${errors.consent ? "err" : ""}`}>
+          <input type="checkbox" {...register("consent")} />
+          <span>{form.consent}</span>
+        </label>
+      ) : null}
 
       {/* Honeypot: hidden from people and screen readers, bots tend to fill it. */}
       <div className="hp" aria-hidden="true">
@@ -171,7 +222,7 @@ export function ContactForm({ defaultService }: { defaultService?: string }) {
         .
       </p>
       <button className="btn btn-p" type="submit" id="sb" disabled={pending}>
-        {pending ? "Sending…" : "Send Message"}
+        {pending ? "Sending…" : form.submit}
       </button>
       <div
         id="fmsg"

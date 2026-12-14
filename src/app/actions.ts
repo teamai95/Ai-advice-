@@ -42,7 +42,7 @@ async function sendEmail(d: EnquiryInput) {
     replyTo: d.email,
     subject: `New enquiry: ${d.subject} (${d.name})`,
     html: `<h2>New website enquiry</h2>
-<p><b>Name:</b> ${esc(d.name)}<br><b>Email:</b> ${esc(d.email)}<br><b>Phone:</b> ${esc(d.phone || "-")}<br><b>Company:</b> ${esc(d.company || "-")}<br><b>Service:</b> ${esc(d.subject)}</p>
+<p><b>Name:</b> ${esc(d.name)}<br><b>Email:</b> ${esc(d.email)}<br><b>Phone:</b> ${esc(d.phone || "-")}<br><b>Company:</b> ${esc(d.company || "-")}<br><b>Service:</b> ${esc(d.subject)}<br><b>Goal / focus:</b> ${esc(d.goal || "-")}</p>
 <p style="white-space:pre-wrap">${esc(d.message)}</p>`,
   });
   if (error) throw new Error(error.message);

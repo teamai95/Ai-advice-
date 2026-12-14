@@ -1,11 +1,13 @@
 import type { Block } from "@/content/types";
 import { SectionHead } from "./head";
+import { Arrow } from "./icons-ui";
 import { Hero } from "./sections/hero";
 import { ContactSection } from "./sections/contact";
 import { FaqSection } from "./sections/faq";
 import { ProcessSection } from "./sections/process";
 import { CardShell, GoArrow, ServiceIcon } from "./sections/service-cards";
 import { SolutionsGrid } from "./sections/solutions";
+import { UseCases } from "./sections/use-cases";
 import { StackBar } from "./sections/stack-bar";
 
 const ICONS = ["a", "w", "s", "p", "t", "d"];
@@ -23,10 +25,19 @@ export function PageBlocks({
       {blocks.map((b, n) => {
         switch (b.k) {
           case "hero":
-            return <Hero key={n} eyebrow={b.eyebrow} title={b.title} text={b.text} cta={b.cta} />;
+            return (
+              <Hero
+                key={n}
+                eyebrow={b.eyebrow}
+                title={b.title}
+                text={b.text}
+                cta={b.cta}
+                ctas={b.ctas}
+              />
+            );
           case "cards":
             return (
-              <section className="svcs pgs" key={n}>
+              <section className="svcs pgs" key={n} id={b.id}>
                 <div className="wrap center">
                   <SectionHead eyebrow={b.eyebrow} title={b.title} text={b.text} />
                 </div>
@@ -45,12 +56,31 @@ export function PageBlocks({
                             ))}
                           </ul>
                         ) : null}
-                        {c.href ? <GoArrow /> : null}
+                        {c.href ? (
+                          c.cta ? (
+                            <span className="cta-l">
+                              {c.cta} <Arrow size={16} />
+                            </span>
+                          ) : (
+                            <GoArrow />
+                          )
+                        ) : null}
                       </CardShell>
                     ))}
                   </div>
                 </div>
               </section>
+            );
+          case "usecases":
+            return (
+              <UseCases
+                key={n}
+                id={b.id}
+                eyebrow={b.eyebrow}
+                title={b.title}
+                text={b.text}
+                items={b.items}
+              />
             );
           case "box": {
             const single = b.lead.length === 1;
@@ -117,6 +147,7 @@ export function PageBlocks({
             return (
               <ProcessSection
                 key={n}
+                id={b.id}
                 eyebrow={b.eyebrow}
                 title={b.title}
                 text={b.text}
@@ -135,7 +166,7 @@ export function PageBlocks({
             );
           case "compare":
             return (
-              <section className="svcs pgs" key={n}>
+              <section className="svcs pgs" key={n} id={b.id}>
                 <div className="wrap center">
                   <SectionHead eyebrow={b.eyebrow} title={b.title} />
                   <div className="cmpw">
@@ -170,9 +201,9 @@ export function PageBlocks({
               </div>
             );
           case "contact":
-            return <ContactSection key={n} defaultService={defaultService} />;
+            return <ContactSection key={n} config={b.config} defaultService={defaultService} />;
           case "faq":
-            return <FaqSection key={n} items={b.items} />;
+            return <FaqSection key={n} items={b.items} title={b.title} text={b.text} />;
         }
       })}
     </>

@@ -1,46 +1,71 @@
+import Link from "next/link";
 import { ContactArt } from "../art";
 import { ContactForm } from "../contact-form";
 import { Reveal } from "../reveal";
+import { contactConfigs } from "@/content/contact";
+import type { ContactKey } from "@/content/types";
 import { site } from "@/lib/site";
 
-export function ContactSection({ defaultService }: { defaultService?: string }) {
+export function ContactSection({
+  config = "full",
+  defaultService,
+}: {
+  config?: ContactKey;
+  defaultService?: string;
+}) {
+  const c = contactConfigs[config];
   return (
     <section className="ct" id="contact">
       <ContactArt />
       <div className="wrap cgrid">
         <Reveal className="cl">
-          <span className="eyebrow">Get started</span>
-          <h2>Let’s Find What AI Can Take Off Your Plate</h2>
+          <span className="eyebrow">{c.eyebrow}</span>
+          <h2>{c.title}</h2>
           <p className="lead">
-            Book a free call or send us a message.
-            <br />
-            Tell us what slows your team down, and we’ll show you the fastest wins.
-            <br />
-            We reply within one business day.
+            {c.intro.map((line, i) => (
+              <span key={line}>
+                {line}
+                {i < c.intro.length - 1 ? <br /> : null}
+              </span>
+            ))}
           </p>
           <hr className="cdv" />
-          <p className="c30">
-            30 minutes, no pitch and no pressure. Just a focused look at your workflows.
-          </p>
+          {c.callLine ? <p className="c30">{c.callLine}</p> : null}
           <ul className="ticks">
-            <li>Find your top 3 automation opportunities</li>
-            <li>Review your current tools and stack</li>
-            <li>Get a ballpark timeline and cost</li>
-            <li>See real examples of agents we’ve built</li>
-            <li>Leave with clear next steps</li>
+            {c.checklist.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
           </ul>
-          <div className="ci">
-            <a href={site.phoneHref}>
-              <i>CALL US:</i>
-              {site.phone}
-            </a>
-            <a href={`mailto:${site.email}`}>
-              <i>EMAIL US:</i>
-              {site.email}
-            </a>
-          </div>
+          {c.actions ? (
+            <div className="cact">
+              {c.actions.map((a, i) => {
+                const cls = i === 0 ? "btn btn-p" : "btn btn-w";
+                return a.href.startsWith("#") ? (
+                  <a key={a.label} href={a.href} className={cls}>
+                    {a.label}
+                  </a>
+                ) : (
+                  <Link key={a.label} href={a.href} className={cls}>
+                    {a.label}
+                  </Link>
+                );
+              })}
+            </div>
+          ) : null}
+          {c.showDetails ? (
+            <div className="ci">
+              <a href={site.phoneHref}>
+                <i>CALL US:</i>
+                {site.phone}
+              </a>
+              <a href={`mailto:${site.email}`}>
+                <i>EMAIL US:</i>
+                {site.email}
+              </a>
+            </div>
+          ) : null}
         </Reveal>
-        <ContactForm defaultService={defaultService} />
+        <ContactForm form={c.form} defaultService={defaultService} />
       </div>
     </section>
   );

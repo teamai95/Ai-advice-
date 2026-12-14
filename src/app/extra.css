@@ -1,0 +1,89 @@
+/* Additions made when applying the content document. */
+.cact {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 22px 0 0;
+}
+.cact .btn {
+  padding: 12px 22px;
+  font-size: 0.85rem;
+}
+.btn-w {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.btn-w:hover {
+  background: #fff;
+  color: var(--p);
+  border-color: #fff;
+}
+.consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.82rem;
+  color: #5b5670;
+  margin: 4px 0 14px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.consent input {
+  margin-top: 2px;
+  accent-color: var(--p);
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.consent.err {
+  color: #e5484d;
+}
+.sc .cta-l {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--p);
+}
+.sc .cta-l svg {
+  transition: transform 0.2s;
+}
+.sc:hover .cta-l svg {
+  transform: translateX(4px);
+}
+.sc2 > p {
+  margin: 12px 0 0;
+  color: #3b3748;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.hero a.btn-o[href^="#"] {
+  scroll-margin-top: 0;
+}
+section[id],
+div[id^="how"],
+div[id="use-cases"] {
+  scroll-margin-top: 90px;
+}
+.ct label.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 4px 0 14px;
+}
+.ct label.consent input {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  flex: none;
+  margin-top: 2px;
+}

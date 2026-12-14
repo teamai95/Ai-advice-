@@ -23,10 +23,11 @@ export type CaseStudy = {
 };
 export type Testimonial = { quote: string; name: string; role: string };
 export type Faq = { q: string; a: string };
-export type Post = { tag: string; title: string; excerpt: string; gradient: string; slug: string };
+export type Post = { tag: string; title: string; excerpt?: string; gradient: string; slug: string };
 
 export type Home = {
   tools: string[];
+  offload: { eyebrow: string; title: string; text: string; items: PlainCard[] };
   services: ServiceCard[];
   solutions: Solution[];
   steps: Step[];
@@ -42,13 +43,45 @@ export type PlainCard = {
   title: string;
   text: string;
   href?: string;
+  /** Link caption, e.g. "Explore AI Agents". Shown instead of the arrow-only footer. */
+  cta?: string;
   bullets?: string[];
   bestFor?: string;
 };
 
+export type HeroCtas = {
+  primary: string;
+  secondary: { label: string; href: string };
+};
+
+/** Keys into src/content/contact.ts */
+export type ContactKey = "full" | "home" | "agents" | "workflow" | "playbooks" | "about";
+
 export type Block =
-  | { k: "hero"; eyebrow: string; title: string; text?: string; cta: boolean }
-  | { k: "cards"; eyebrow: string; title: string; text?: string; items: PlainCard[] }
+  | {
+      k: "hero";
+      eyebrow: string;
+      title: string;
+      text?: string;
+      cta: boolean;
+      ctas?: HeroCtas;
+    }
+  | {
+      k: "cards";
+      id?: string;
+      eyebrow: string;
+      title: string;
+      text?: string;
+      items: PlainCard[];
+    }
+  | {
+      k: "usecases";
+      id?: string;
+      eyebrow: string;
+      title: string;
+      text?: string;
+      items: PlainCard[];
+    }
   | {
       k: "box";
       eyebrow?: string;
@@ -58,11 +91,39 @@ export type Block =
       items?: string[];
       body?: string[];
     }
-  | { k: "process"; eyebrow: string; title: string; text?: string; steps: Step[] }
+  | { k: "process"; id?: string; eyebrow: string; title: string; text?: string; steps: Step[] }
   | { k: "solutions"; eyebrow: string; title: string; text?: string; items: Solution[] }
-  | { k: "compare"; eyebrow: string; title: string; head: string[]; rows: string[][] }
+  | { k: "compare"; id?: string; eyebrow: string; title: string; head: string[]; rows: string[][] }
   | { k: "stack" }
-  | { k: "contact" }
-  | { k: "faq"; items: Faq[] };
+  | { k: "contact"; config: ContactKey }
+  | { k: "faq"; title?: string; text?: string; items: Faq[] };
 
 export type PageContent = { title: string; blocks: Block[] };
+
+/** Lead-capture section copy and form layout. One config per page type. */
+export type ContactConfig = {
+  eyebrow: string;
+  title: string;
+  /** Short paragraphs under the heading (rendered with line breaks). */
+  intro: string[];
+  /** Line above the checklist, e.g. "A focused 30-minute conversation...". Optional. */
+  callLine?: string;
+  checklist: string[];
+  /** Buttons under the checklist. */
+  actions?: { label: string; href: string }[];
+  /** Show the phone and email boxes. */
+  showDetails: boolean;
+  form: {
+    title: string;
+    sub?: string;
+    phoneLabel?: string;
+    emailLabel: string;
+    companyLabel: string;
+    serviceLabel?: string;
+    goalLabel?: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    consent?: string;
+    submit: string;
+  };
+};

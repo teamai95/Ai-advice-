@@ -52,6 +52,7 @@ src/
     home.ts            home page copy and data (typed)
     pages.ts           inner page content as typed blocks (About, Services, 4 service pages)
     legal/*.mdx        Privacy, Terms, Cookies
+    contact.ts         lead-capture copy and form labels per page type
     types.ts           content types
   lib/                 site constants, Zod schema, utils
 tests/smoke.spec.ts    Playwright smoke tests
@@ -64,6 +65,7 @@ tests/smoke.spec.ts    Playwright smoke tests
   `solutions`, `compare`, `stack`, `contact`, `faq`). Reorder or edit them freely.
 - Legal pages: `src/content/legal/*.mdx`. The legal text is generic template copy and **needs review
   before launch**. Update `LEGAL_UPDATED` in `src/components/legal-page.tsx` when you change it.
+- Lead-capture sections (left copy, checklist, buttons, form labels): `src/content/contact.ts`.
 - Navigation and contact details: `src/lib/site.ts`.
 
 ## Styling

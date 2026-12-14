@@ -1,13 +1,13 @@
 import { expect, test } from "@playwright/test";
 
 const routes: [string, RegExp][] = [
-  ["/", /Put Your Busywork on Autopilot/],
-  ["/about", /A small team that blends marketing/],
+  ["/", /Put Busywork on Autopilot/],
+  ["/about", /A Small Team That Blends Marketing/],
   ["/services", /AI Services That Save Hours/],
-  ["/services/ai-agents", /AI Agents/],
-  ["/services/virtual-assistant-workflow", /Delegate the busywork/],
+  ["/services/ai-agents", /AI Agents That Handle Repetitive Work/],
+  ["/services/virtual-assistant-workflow", /Delegate the Busywork/],
   ["/services/ai-seo", /Be found in Google/],
-  ["/services/playbooks", /Proven growth and automation playbooks/],
+  ["/services/playbooks", /Proven Growth and Automation Playbooks/],
   ["/contact", /Book Your Free Strategy Call/],
   ["/privacy", /Privacy Policy/],
   ["/terms", /Terms & Conditions/],
@@ -44,8 +44,10 @@ test("Services dropdown navigates to a service page", async ({ page }) => {
 
 test("FAQ accordion opens one answer at a time", async ({ page }) => {
   await page.goto("/");
-  const first = page.getByRole("button", { name: "What does Aii Advice do?" });
-  const second = page.getByRole("button", { name: "Do I need technical knowledge?" });
+  const first = page.getByRole("button", {
+    name: "How do AI agents and automated workflows work together?",
+  });
+  const second = page.getByRole("button", { name: "Which tasks should we automate first?" });
   await first.scrollIntoViewIfNeeded();
   await first.click();
   await expect(first).toHaveAttribute("aria-expanded", "true");
@@ -72,9 +74,38 @@ test("honeypot submissions are not reported as errors", async ({ page }) => {
   await expect(page.locator("#website")).toHaveValue("spam");
 });
 
-test("AI Agents page preselects the service", async ({ page }) => {
+test("page lead forms use the shorter layout and submit", async ({ page }) => {
   await page.goto("/services/ai-agents");
-  await expect(page.locator("#s")).toHaveValue("AI Agents");
+  await expect(page.getByRole("heading", { name: "Tell Us About Your Workflow" })).toBeVisible();
+  await page.getByLabel("Name", { exact: true }).fill("Test Person");
+  await page.getByLabel("Work Email").fill("test@example.com");
+  await page.getByLabel("Primary Goal / Channel").fill("WhatsApp support");
+  await page.getByLabel("How Can We Help?").fill("We want an agent to answer routine questions.");
+  await page.getByRole("button", { name: "Send Request" }).click();
+  await expect(page.locator("#fmsg")).toContainText("Thanks!");
+});
+
+test("about page form requires the consent box", async ({ page }) => {
+  await page.goto("/about");
+  await page.getByLabel("Name", { exact: true }).fill("Test Person");
+  await page.getByLabel("Work Email").fill("test@example.com");
+  await page.getByLabel("Service / Focus").selectOption("AI SEO");
+  await page.getByLabel("Message").fill("I would like to talk about AI SEO.");
+  await page.getByRole("button", { name: "Send Message" }).click();
+  await expect(page.locator("#fmsg")).toContainText("highlighted fields");
+  await page.getByLabel(/I agree to be contacted/).check();
+  await page.getByRole("button", { name: "Send Message" }).click();
+  await expect(page.locator("#fmsg")).toContainText("Thanks!");
+});
+
+test("hero and form buttons jump to the right sections", async ({ page }) => {
+  await page.goto("/services/ai-agents");
+  await expect(page.locator("#how-it-works")).toHaveCount(1);
+  await expect(page.locator("#use-cases")).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "See How It Works" }).first()).toHaveAttribute(
+    "href",
+    "#how-it-works",
+  );
 });
 
 test("cookie banner appears and can be dismissed", async ({ page }) => {

@@ -13,8 +13,8 @@ export function Industries() {
       <div className="wrap center">
         <SectionHead
           eyebrow="Industries"
-          title="AI Built Around How Your Industry Works"
-          text="We shape every agent and workflow around your customers, your sales cycle and your tools."
+          title="Built Around How Your Industry Works"
+          text="Solutions adapted to your sector’s terminology, compliance expectations, and daily cadence."
         />
         <div className="icar" id="ind" ref={ref}>
           {home.industries.map((s) => (

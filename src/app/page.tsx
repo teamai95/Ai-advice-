@@ -6,7 +6,7 @@ import { Industries } from "@/components/sections/industries";
 import { HomeProcess } from "@/components/sections/process";
 import { ResultsAndReviews } from "@/components/sections/results-and-reviews";
 import { ServicesCarousel } from "@/components/sections/services-carousel";
-import { HomeSolutions } from "@/components/sections/solutions";
+import { UseCases } from "@/components/sections/use-cases";
 import { Tools } from "@/components/sections/tools";
 import { home } from "@/content/home";
 
@@ -15,23 +15,27 @@ export default function HomePage() {
     <main id="home">
       <Hero
         home
-        eyebrow="AI Automation & Growth Partner"
+        eyebrow="AI & Workflow Automation"
         title={
           <>
-            Put Your Busywork on Autopilot.
+            Put Busywork on Autopilot.
             <br />
-            Grow Faster with AI.
+            Grow Faster With AI.
           </>
         }
-        text="We build AI agents, assistant workflows and AI-powered SEO that capture leads, answer customers and handle admin, so your team can focus on work that grows the business."
+        text="Combine practical AI agents and reliable workflows to take repetitive tasks off your team’s plate, helping you move faster without sacrificing quality or control."
+        ctas={{
+          primary: "Book a Discovery Call",
+          secondary: { label: "Explore Solutions", href: "#solutions" },
+        }}
       />
       <Tools />
       <ServicesCarousel />
-      <HomeSolutions />
+      <UseCases id="solutions" animate cols={4} {...home.offload} />
       <HomeProcess />
       <Industries />
       <ResultsAndReviews />
-      <ContactSection />
+      <ContactSection config="home" defaultService="Not sure yet" />
       <FaqSection home items={home.faqs} />
       <Blog />
     </main>

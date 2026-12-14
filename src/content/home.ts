@@ -15,13 +15,13 @@ export const home: Home = {
     {
       "icon": "a",
       "title": "AI Agents",
-      "text": "Custom agents that find leads, send outreach, answer support and run operations around the clock.",
+      "text": "Streamline repetitive intake, routing, and follow-ups so routine requests don’t stall.",
       "href": "/services/ai-agents"
     },
     {
       "icon": "w",
       "title": "Virtual Assistant Workflow",
-      "text": "AI handles inbox triage, drafts, meeting prep and follow-ups, so your VA does three times the work.",
+      "text": "Keep records, statuses, and handoffs accurate across daily tools without manual re-entry.",
       "href": "/services/virtual-assistant-workflow"
     },
     {
@@ -102,40 +102,40 @@ export const home: Home = {
   "steps": [
     {
       "title": "Discover",
-      "text": "We map your team’s repetitive tasks, tools and goals, then pick the automations with the fastest payback."
+      "text": "Clarify the high-friction workflow and desired outcome first."
     },
     {
       "title": "Design",
-      "text": "We plan each workflow: triggers, data, AI prompts, human checkpoints and how success is measured."
+      "text": "Design clear rules, triggers, and human escalation points."
     },
     {
       "title": "Build & Test",
-      "text": "We build in your tools, test every step with real data and train your team to use it."
+      "text": "Connect relevant tools and test edge cases before launch."
     },
     {
       "title": "Launch & Improve",
-      "text": "We go live, monitor results and refine the workflows as your business grows."
+      "text": "Monitor real-world performance and refine as operations evolve."
     }
   ],
   "industries": [
     {
-      "title": "eCommerce Brands",
-      "text": "Answer product questions, recover carts and handle order updates automatically.",
+      "title": "High-Velocity Sales & Intake",
+      "text": "Tailor intake, response speed, and follow-up flows to high-velocity customer demand.",
       "gradient": "linear-gradient(160deg,#f6b26b,#c2527a 55%,#3a1f4a)"
     },
     {
-      "title": "SaaS Startups",
-      "text": "Qualify trial sign-ups, book demos and onboard users without adding headcount.",
+      "title": "Project & Client Services",
+      "text": "Keep multi-stage projects, approvals, and client updates moving without manual tracking.",
       "gradient": "linear-gradient(160deg,#7d8fa3,#44546a 55%,#1b222c)"
     },
     {
-      "title": "B2B Agencies & Consultants",
-      "text": "Fill your pipeline with researched prospects and personalised outreach.",
+      "title": "Back-Office Operations",
+      "text": "Standardize repeatable back-office tasks while preserving human oversight on exceptions.",
       "gradient": "linear-gradient(160deg,#6a2fe0,#1a1245 55%,#050816)"
     },
     {
-      "title": "Professional Services",
-      "text": "Automate client intake, scheduling, reminders and document collection.",
+      "title": "Custom Operating Models",
+      "text": "Adapt workflows to your specific operating model rather than forcing a rigid template.",
       "gradient": "linear-gradient(160deg,#d89b5a,#8a5a34 55%,#2a1a10)"
     }
   ],
@@ -182,89 +182,58 @@ export const home: Home = {
   ],
   "testimonials": [
     {
-      "quote": "Reporting improved a lot, and we finally saw which campaigns drove enquiries and bookings.",
-      "name": "Alex Morgan",
-      "role": "Marketing Manager, Company A"
+      "quote": "Having clear, dependable workflows took repetitive coordination off our daily plate and made handoffs much smoother.",
+      "name": "Client Name",
+      "role": "Role, Company"
     },
     {
-      "quote": "They focused on bookings rather than vanity metrics. Our Meta spend became much easier to judge.",
-      "name": "Sam Carter",
-      "role": "Founder, Company B"
-    },
-    {
-      "quote": "Better enquiries, fewer wasted clicks, and results that were simple to track.",
-      "name": "Jordan Lee",
-      "role": "Operations Director, Company C"
-    },
-    {
-      "quote": "They understood our requirements and delivered a solution that just works.",
-      "name": "Taylor Reed",
-      "role": "Engineer, Company D"
-    },
-    {
-      "quote": "Communication improved, results were easier to track, and the whole process felt organised from the first call.",
-      "name": "Jordan Lee",
-      "role": "Operations Director, Company E"
-    },
-    {
-      "quote": "The team understood our complex requirements and delivered a practical solution that works smoothly.",
-      "name": "Sam Carter",
-      "role": "Engineer, Company F"
+      "quote": "We got practical automation that fit how our team already works, with clear visibility when something needed human review.",
+      "name": "Client Name",
+      "role": "Role, Company"
     }
   ],
   "faqs": [
     {
-      "q": "What does Aii Advice do?",
-      "a": "We build AI agents, AI-assisted virtual assistant workflows and AI-powered SEO. We also sell self-serve playbooks for teams that want to do it themselves."
+      "q": "How do AI agents and automated workflows work together?",
+      "a": "Workflows handle structured triggers and handoffs, while AI agents add flexible reasoning and language handling inside clear guardrails."
     },
     {
-      "q": "What kind of businesses do you work with?",
-      "a": "Small and mid-sized businesses, mainly eCommerce brands, SaaS startups, B2B agencies and professional services in the UK, UAE, South Asia and Southeast Asia."
+      "q": "Which tasks should we automate first?",
+      "a": "Start with repetitive, high-frequency tasks that take noticeable time and have clear rules or escalation paths."
     },
     {
-      "q": "Do I need technical knowledge?",
-      "a": "No. We design, build and maintain everything, and train your team in plain language."
+      "q": "How do you keep outputs accurate and safe?",
+      "a": "We scope tasks carefully, test realistic edge cases, and route ambiguous or sensitive items to humans."
     },
     {
-      "q": "How long does a project take?",
-      "a": "A single agent or workflow usually goes live in a few weeks. Larger multi-agent systems take longer, and we give you a timeline upfront."
+      "q": "Do we need to replace our existing software?",
+      "a": "No. Solutions are designed to connect with and support your current tools and communication channels."
     },
     {
-      "q": "How much does it cost?",
-      "a": "It depends on scope. Playbooks are a one-off purchase, and custom builds are quoted after your free call. You get a fixed price before any work starts."
+      "q": "How involved does our team need to be during setup?",
+      "a": "Your team shares real process context and validates edge cases, while heavy build and testing happen behind the scenes."
     },
     {
-      "q": "Will it work with our current tools?",
-      "a": "Almost certainly. We connect to Gmail, Outlook, HubSpot, Slack, Shopify, WhatsApp, Google Sheets and hundreds more through Make.com and n8n."
-    },
-    {
-      "q": "Is our data safe?",
-      "a": "Yes. We use your own accounts where possible, limit access to what each workflow needs, and never use your data to train public models."
-    },
-    {
-      "q": "Do you offer ongoing support?",
-      "a": "Yes. Monthly plans cover monitoring, fixes, improvements and new workflows as you grow."
+      "q": "How do we get started?",
+      "a": "Book a discovery call to walk through your current bottlenecks and identify a practical starting point."
     }
   ],
   "posts": [
     {
-      "tag": "AI Agents",
-      "title": "Build or Buy an AI Agent?",
-      "excerpt": "A simple framework for when an off-the-shelf tool is enough and when you need a custom build.",
+      "tag": "Workflows",
+      "title": "Practical ways to spot repetitive bottlenecks worth automating first.",
       "gradient": "linear-gradient(135deg,#7aa0ff,#4b4fe8 55%,#2a2fc8)",
       "slug": "#"
     },
     {
-      "tag": "VA Workflows",
-      "title": "The 10 VA Tasks AI Does Best",
-      "excerpt": "Where AI saves your assistant the most hours, with ready-to-use prompts.",
+      "tag": "AI Agents",
+      "title": "How to design reliable handoffs between AI agents and human teammates.",
       "gradient": "linear-gradient(160deg,#5b3f86,#2a1d5e 60%,#14123a)",
       "slug": "#"
     },
     {
-      "tag": "AI SEO",
-      "title": "How to Get Cited by ChatGPT",
-      "excerpt": "What AI search engines look for, and how to make your site the source they quote.",
+      "tag": "Operations",
+      "title": "What to look for before rolling out AI across daily operations.",
       "gradient": "linear-gradient(160deg,#6a8fd8,#2f6bff 60%,#1a2a6a)",
       "slug": "#"
     }
@@ -302,5 +271,28 @@ export const home: Home = {
       "color": "#611f69",
       "name": "Slack"
     }
-  ]
+  ],
+  "offload": {
+    "eyebrow": "AI solutions",
+    "title": "See What Your Team Can Offload With AI",
+    "text": "Practical solutions tailored to where manual effort slows your business down most.",
+    "items": [
+      {
+        "title": "Inquiries & Qualification",
+        "text": "Handle repetitive inquiries, qualification, and routine scheduling consistently."
+      },
+      {
+        "title": "Internal Handoffs",
+        "text": "Coordinate multi-step internal handoffs and status updates automatically."
+      },
+      {
+        "title": "Customer Support Channels",
+        "text": "Support customers across key channels with clear rules and human handoff."
+      },
+      {
+        "title": "Operational Workflows",
+        "text": "Turn scattered operational steps into repeatable, trackable workflows."
+      }
+    ]
+  }
 };

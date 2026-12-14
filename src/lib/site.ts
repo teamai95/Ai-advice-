@@ -5,7 +5,7 @@ export const site = {
   phone: "+44 7473 867428",
   phoneHref: "tel:+447473867428",
   description:
-    "Aii Advice builds AI agents, assistant workflows and AI-powered SEO for growing businesses in the UK, UAE and Asia.",
+    "Aii Advice builds AI agents, virtual assistant workflows, AI-powered SEO, and ready-to-run playbooks for growing businesses in the UK, UAE, and Asia.",
   gtmId: process.env.NEXT_PUBLIC_GTM_ID ?? "",
   calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL ?? "",
   turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "",

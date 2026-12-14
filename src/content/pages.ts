@@ -9,124 +9,111 @@ export const pages: Record<string, PageContent> = {
         "k": "hero",
         "eyebrow": "Services",
         "title": "AI Services That Save Hours and Win Customers",
-        "text": "Four ways we put AI to work in your business, from done-for-you agents to playbooks you run yourself.",
-        "cta": true
+        "text": "Whether you need autonomous AI agents, reliable assistant workflows, AI-ready search visibility, or ready-to-run playbooks, we build practical systems that cut busywork and support measurable growth.",
+        "cta": true,
+        "ctas": {
+          "primary": "Book a Free Strategy Call",
+          "secondary": {
+            "label": "Compare Services",
+            "href": "#compare"
+          }
+        }
       },
       {
         "k": "cards",
         "eyebrow": "What we do",
         "title": "Choose the Right Service",
+        "text": "Four focused ways to eliminate repetitive work and strengthen customer acquisition.",
         "items": [
           {
             "title": "AI Agents",
-            "text": "Custom AI agents that work 24/7 inside your tools.",
+            "text": "Custom AI agents that handle repetitive inquiries, qualification, support triage, and multi-step tasks across your existing tools, with clear guardrails and human handoff.",
             "href": "/services/ai-agents",
-            "bullets": [
-              "Lead generation",
-              "Sales outreach",
-              "Customer support",
-              "Operations"
-            ],
-            "bestFor": "Teams drowning in repetitive sales, support or ops work"
+            "cta": "Explore AI Agents",
+            "bestFor": "Teams spending too much time on routine customer messages, intake, or internal Q&A."
           },
           {
             "title": "Virtual Assistant Workflow",
-            "text": "AI handles the routine so your VA focuses on what needs a person.",
+            "text": "Dependable operational workflows that connect your daily apps, automate handoffs, keep records updated, and prevent follow-ups from slipping.",
             "href": "/services/virtual-assistant-workflow",
-            "bullets": [
-              "Inbox triage",
-              "Reply drafts",
-              "Meeting prep",
-              "Follow-ups",
-              "Reports"
-            ],
-            "bestFor": "Founders and teams with a human VA"
+            "cta": "Explore Virtual Assistant Workflows",
+            "bestFor": "Businesses bogged down by manual coordination, CRM updates, onboarding steps, and recurring reporting."
           },
           {
             "title": "AI SEO",
-            "text": "Managed SEO for Google and AI search engines.",
+            "text": "Search and AI-visibility optimization built to help your business show up clearly across traditional search engines and AI-driven answer platforms.",
             "href": "/services/ai-seo",
-            "bullets": [
-              "Keyword research",
-              "Content",
-              "Technical fixes",
-              "Monthly reporting"
-            ],
-            "bestFor": "Businesses that want steady organic leads"
+            "cta": "Explore AI SEO",
+            "bestFor": "Growing companies that want consistent inbound demand without relying solely on paid ads."
           },
           {
             "title": "Playbooks",
-            "text": "Step-by-step guides, templates and prompts.",
+            "text": "Field-tested growth and automation playbooks complete with step-by-step processes, templates, and setup logic, tailored to your stack so you don’t start from zero.",
             "href": "/services/playbooks",
-            "bullets": [
-              "Lead Gen",
-              "SEO",
-              "Support",
-              "Content",
-              "Sales Pipeline",
-              "Full Stack"
-            ],
-            "bestFor": "Teams that prefer to build it themselves"
+            "cta": "Explore Playbooks",
+            "bestFor": "Teams looking for a faster, proven blueprint they can roll out cleanly and own long-term."
           }
         ]
       },
       {
         "k": "compare",
+        "id": "compare",
         "eyebrow": "Compare",
         "title": "Choose How Hands-On You Want to Be",
         "head": [
-          "Done for you",
-          "Done with you",
-          "Do it yourself"
+          "Done For You (Full Build)",
+          "Done With You (Guided Rollout)",
+          "Playbook-Led (Self-Serve + Setup)"
         ],
         "rows": [
           [
-            "Service",
-            "AI Agents, AI SEO",
-            "VA Workflow",
-            "Playbooks"
+            "Best For",
+            "Teams that want end-to-end scoping, build, and launch handled for them",
+            "Teams with internal owners who want expert architecture and guidance",
+            "Teams that want a proven blueprint and templates to deploy quickly"
           ],
           [
-            "Who builds it",
-            "Aii Advice",
-            "Aii Advice + your VA",
-            "Your team"
+            "What We Handle",
+            "Strategy, custom build, integrations, testing, and go-live support",
+            "Workflow design, system setup, and hands-on implementation checkpoints",
+            "Playbook selection, tailoring to your stack, and launch walkthrough"
           ],
           [
-            "Time to results",
-            "Timeline agreed upfront",
-            "Timeline agreed upfront",
-            "Your pace"
+            "Your Team’s Role",
+            "Share process context, review edge cases, and approve final handoff",
+            "Collaborate on build milestones and run day-to-day operations",
+            "Execute daily steps using the playbook’s templates and guardrails"
           ],
           [
-            "Price",
-            "Custom quote",
-            "Quoted after your call",
-            "One-off purchase"
+            "Speed to Launch",
+            "Scoped to workflow complexity and integrations",
+            "Fast, structured rollout alongside your team",
+            "Fastest starting point using ready-to-run structures"
           ]
         ]
       },
       {
         "k": "process",
+        "id": "how-it-works",
         "eyebrow": "How we work",
         "title": "From Free Call to Working AI in Four Steps",
-        "text": "Clear scope, fast builds and no black boxes. You see every workflow before it goes live.",
+        "text": "A straightforward path from initial scoping to live, tested execution.",
         "steps": [
           {
             "title": "Discover",
-            "text": "We map your team’s repetitive tasks, tools and goals, then pick the automations with the fastest payback."
+            "text": "Review your current workflows, pinpoint repetitive bottlenecks, and define where AI or automation can help most."
           },
           {
             "title": "Design",
-            "text": "We plan each workflow: triggers, data, AI prompts, human checkpoints and how success is measured."
+            "text": "Map out the workflow logic, tool touchpoints, guardrails, and human handoff rules before building."
           },
           {
             "title": "Build & Test",
-            "text": "We build in your tools, test every step with real data and train your team to use it."
+            "text": "Assemble the system, connect your stack, and test realistic scenarios to catch edge cases early."
           },
           {
             "title": "Launch & Improve",
-            "text": "We go live, monitor results and refine the workflows as your business grows."
+            "text": "Put the solution into live use, monitor real-world performance, and refine it as your operations evolve."
           }
         ]
       },
@@ -134,27 +121,29 @@ export const pages: Record<string, PageContent> = {
         "k": "cards",
         "eyebrow": "Why Aii Advice",
         "title": "Why Teams Choose Aii Advice",
+        "text": "Practical execution built around clarity, reliability, and measurable business value.",
         "items": [
           {
-            "title": "Outcomes, not tools",
-            "text": "We start from the hours and revenue you want back, then pick the tools."
+            "title": "Built Around Real Operations",
+            "text": "Every agent, workflow, and campaign is tailored to how your team actually works, never forced into rigid templates."
           },
           {
-            "title": "Humans in the loop",
-            "text": "Every agent has clear checkpoints, so nothing goes out without the right review."
+            "title": "Humans Kept in the Loop",
+            "text": "Repeatable steps run automatically while clear escalation rules keep sensitive decisions in human hands."
           },
           {
-            "title": "Built in your accounts",
-            "text": "You own every workflow, prompt and login. No lock-in."
+            "title": "Connected to Your Existing Stack",
+            "text": "Solutions integrate smoothly with the tools and channels your team already uses every day."
           },
           {
-            "title": "Global, flexible support",
-            "text": "We work across UK, Gulf and Asian time zones."
+            "title": "Clear Scope, No Agency Fluff",
+            "text": "Direct communication, practical timelines, and systems your team can actually understand and own."
           }
         ]
       },
       {
-        "k": "contact"
+        "k": "contact",
+        "config": "full"
       }
     ]
   },
@@ -163,26 +152,31 @@ export const pages: Record<string, PageContent> = {
     "blocks": [
       {
         "k": "hero",
-        "eyebrow": "Services",
-        "title": "AI Agents",
-        "text": "Custom AI agents that generate leads, send outreach, answer customers and run operations, 24 hours a day, inside the tools you already use.",
-        "cta": true
+        "eyebrow": "AI Agents",
+        "title": "AI Agents That Handle Repetitive Work End to End",
+        "text": "Deploy reliable AI agents connected to your existing tools and workflows, so your team can focus on high-judgment decisions, complex problems, and customer relationships.",
+        "cta": true,
+        "ctas": {
+          "primary": "Book a Discovery Call",
+          "secondary": {
+            "label": "See How It Works",
+            "href": "#how-it-works"
+          }
+        }
       },
       {
         "k": "box",
         "eyebrow": "Why it matters",
         "title": "Your Team Is Doing Work a Machine Should Do",
         "lead": [
-          "Most growing teams spend hours every day on copy-paste research, chasing leads, answering the same questions and moving data between tools.",
-          "We build AI agents that take that work over end to end. Each one is connected to your systems, tested on your data and designed with clear points where a person approves or steps in."
+          "Manual follow-ups, routine data entry, and repetitive triage slow down response times and drain skilled staff. Purpose-built AI agents take on structured, repeatable tasks within clear guardrails, keeping speed high and handoffs clean when human judgment is needed."
         ],
         "std": {
-          "title": "Our standard",
+          "title": "Key takeaways",
           "items": [
-            "Workflows mapped before anything is built",
-            "Human approval where it matters",
-            "Error alerts and monitoring built in",
-            "Full handover and documentation"
+            "Cut manual bottlenecks across everyday operations",
+            "Respond faster without adding repetitive workload to staff",
+            "Keep humans in the loop for nuanced or high-stakes cases"
           ]
         }
       },
@@ -192,133 +186,77 @@ export const pages: Record<string, PageContent> = {
         "title": "What’s Included",
         "items": [
           {
-            "title": "Strategy",
-            "text": "A clear plan for which agents to build first, based on payback.",
-            "bullets": [
-              "Task audit",
-              "Opportunity ranking",
-              "Success metrics"
-            ]
+            "title": "Strategy & Use-Case Mapping",
+            "text": "Identify high-impact workflows where AI agents save time safely, define clear boundaries, and set measurable success criteria before building."
           },
           {
-            "title": "Build",
-            "text": "Agents built and connected to your tools.",
-            "bullets": [
-              "Lead gen and enrichment (Clay)",
-              "Outreach sequences",
-              "Support chat and voice agents (Voiceflow)",
-              "Ops automations (Make.com / n8n)"
-            ]
+            "title": "Custom Agent Build",
+            "text": "Design prompts, decision logic, and task flows tailored to your actual operating procedures rather than generic chat scripts."
           },
           {
-            "title": "Testing & Handoff",
-            "text": "Every agent tested with real data before launch.",
-            "bullets": [
-              "QA and edge cases",
-              "Documentation",
-              "Team training"
-            ]
+            "title": "Tool & Channel Integration",
+            "text": "Connect agents securely to your workspace, communication channels, and business systems so they can read context and trigger real actions."
           },
           {
-            "title": "Support",
-            "text": "Monitoring and improvement after go-live.",
-            "bullets": [
-              "Performance monitoring",
-              "Fixes and updates",
-              "New agents as you grow"
-            ]
+            "title": "Testing, Launch & Support",
+            "text": "Validate edge cases before go-live, monitor real-world performance, and refine workflows as your processes evolve."
           }
         ]
       },
       {
-        "k": "solutions",
+        "k": "usecases",
+        "id": "use-cases",
         "eyebrow": "AI agent examples",
         "title": "See What’s Possible",
-        "text": "Real agent setups that cut manual work and speed up response times.",
         "items": [
           {
-            "tags": [
-              "LEADS",
-              "CLAY"
-            ],
-            "title": "Prospect Research Agent",
-            "inputs": "LinkedIn / Company sites",
-            "approach": "Find → Enrich → Score",
-            "outcome": "A daily list of qualified leads in your CRM."
+            "title": "Inbound / Outbound Agent",
+            "text": "Qualify incoming inquiries, answer routine questions, book next steps, and run structured outreach while logging clean updates for your team."
           },
           {
-            "tags": [
-              "SALES",
-              "EMAIL"
-            ],
-            "title": "Outreach Agent",
-            "inputs": "CRM / Lead list",
-            "approach": "Research → Personalise → Send",
-            "outcome": "Personal emails at scale, with follow-ups."
+            "title": "Support Agent",
+            "text": "Resolve common requests quickly with accurate guidance, gather missing context upfront, and route complex tickets smoothly to human specialists."
           },
           {
-            "tags": [
-              "SUPPORT",
-              "CHAT"
-            ],
-            "title": "Website & WhatsApp Support Agent",
-            "inputs": "FAQs / Help docs",
-            "approach": "Answer → Route → Hand off",
-            "outcome": "Instant replies, with humans for edge cases."
+            "title": "Voice & WhatsApp Support Agent",
+            "text": "Meet customers in the channels they already use with responsive, conversational support that handles routine updates and escalates cleanly when needed."
           },
           {
-            "tags": [
-              "SUPPORT",
-              "VOICE"
-            ],
-            "title": "AI Voice Receptionist",
-            "inputs": "Phone line / Calendar",
-            "approach": "Answer → Qualify → Book",
-            "outcome": "No missed calls. Meetings booked for you."
+            "title": "AI Sales / Ops Agent",
+            "text": "Keep pipelines and internal handoffs moving by summarizing calls, updating records, and flagging stalled tasks."
           },
           {
-            "tags": [
-              "OPS",
-              "DATA"
-            ],
-            "title": "Order & Invoice Agent",
-            "inputs": "Shopify / Xero / Email",
-            "approach": "Capture → Check → Update",
-            "outcome": "Fewer data-entry errors."
+            "title": "Internal Knowledge Agent",
+            "text": "Help employees find answers from approved SOPs, policies, and documentation in seconds instead of interrupting teammates."
           },
           {
-            "tags": [
-              "OPS",
-              "REPORTING"
-            ],
-            "title": "Weekly Report Agent",
-            "inputs": "CRM / Ads / Sheets",
-            "approach": "Collect → Summarise → Send",
-            "outcome": "A clear weekly summary in Slack or email."
+            "title": "Workflow Automation Agent",
+            "text": "Coordinate multi-step tasks across apps, checking status, drafting follow-ups, and prompting approvals without manual copy-pasting."
           }
         ]
       },
       {
         "k": "process",
+        "id": "how-it-works",
         "eyebrow": "How we work",
         "title": "A Process Built for Reliable AI Agents",
-        "text": "Careful planning, step-by-step builds and continuous improvement after launch.",
+        "text": "Every agent moves through a structured rollout focused on accuracy, clear permissions, and dependable outcomes.",
         "steps": [
           {
-            "title": "Discover & Prioritise",
-            "text": "We review your tasks, tools and bottlenecks and pick the agents with the biggest impact."
+            "title": "Discover & Prioritize",
+            "text": "Audit current workflows, pinpoint repetitive bottlenecks, and select use cases with strong ROI and low risk."
           },
           {
-            "title": "Map the Workflow",
-            "text": "We define triggers, data sources, AI instructions and where a human signs off."
+            "title": "Design & Architect",
+            "text": "Map inputs, outputs, escalation rules, and system permissions so the agent acts predictably inside defined boundaries."
           },
           {
-            "title": "Build, Test & Validate",
-            "text": "We build in stages, test every step and check data moves correctly between systems."
+            "title": "Build & Integrate",
+            "text": "Connect data sources and operational tools, test realistic scenarios, and refine behavior until responses and actions are consistent."
           },
           {
             "title": "Launch, Monitor & Improve",
-            "text": "We go live, watch performance and keep tuning the agent as your business changes."
+            "text": "Roll out to your team, track real-world accuracy and handoffs, and continuously tune prompts and workflows."
           }
         ]
       },
@@ -326,34 +264,33 @@ export const pages: Record<string, PageContent> = {
         "k": "stack"
       },
       {
-        "k": "contact"
+        "k": "contact",
+        "config": "agents"
       },
       {
         "k": "faq",
+        "title": "Common Questions",
+        "text": "Clear answers on how AI agents work, how they fit into your stack, and how we get started.",
         "items": [
           {
-            "q": "What is an AI agent?",
-            "a": "Software that uses AI to complete a task from start to finish, such as researching a lead and drafting an email, instead of just answering a question."
+            "q": "What is an AI agent, and how is it different from a basic chatbot?",
+            "a": "An AI agent doesn’t just answer questions. It follows multi-step instructions, uses connected tools, and helps complete real workflow tasks with clear rules and escalation paths."
           },
           {
-            "q": "Will an agent replace my staff?",
-            "a": "No. It takes over repetitive steps so your people can spend time on sales, clients and decisions."
+            "q": "Which processes are the best fit for AI agents?",
+            "a": "Repetitive, rules-based, or high-volume workflows, like intake, support triage, status updates, and internal Q&A, typically deliver the fastest value."
           },
           {
-            "q": "Can we approve messages before they go out?",
-            "a": "Yes. We add approval steps wherever you want them."
+            "q": "How do you prevent errors or unhelpful answers?",
+            "a": "We define clear scope and guardrails, ground agents in approved information, test edge cases before launch, and route uncertain or sensitive cases to humans."
           },
           {
-            "q": "Which tools can agents connect to?",
-            "a": "Most business tools, including Gmail, Outlook, HubSpot, Salesforce, Shopify, Slack, WhatsApp and Google Sheets."
+            "q": "Will this integrate with the tools we already use?",
+            "a": "Yes. Agents are built around your existing stack and communication channels rather than forcing your team onto unfamiliar software."
           },
           {
-            "q": "How long until our first agent is live?",
-            "a": "Usually a few weeks from kick-off."
-          },
-          {
-            "q": "What does it cost?",
-            "a": "Custom builds are quoted after the free call, with a fixed price before any work starts."
+            "q": "How long does it take to launch?",
+            "a": "Timelines depend on workflow complexity and integrations, starting with scoping and moving into iterative build and testing."
           }
         ]
       }
@@ -364,56 +301,64 @@ export const pages: Record<string, PageContent> = {
     "blocks": [
       {
         "k": "hero",
-        "eyebrow": "Virtual Assistant Workflow",
-        "title": "Delegate the busywork with workflows that actually hold up",
-        "text": "We turn your admin, scheduling and follow-up tasks into clear, repeatable workflows, run by assistants and automation working together.",
-        "cta": true
+        "eyebrow": "Workflow Automation",
+        "title": "Delegate the Busywork With Workflows That Actually Hold Up",
+        "text": "Turn repetitive handoffs, updates, and routine coordination into dependable workflows built around how your team really works, so nothing slips through the cracks.",
+        "cta": true,
+        "ctas": {
+          "primary": "Book a Discovery Call",
+          "secondary": {
+            "label": "See How It Works",
+            "href": "#how-it-works"
+          }
+        }
       },
       {
         "k": "cards",
+        "id": "use-cases",
         "eyebrow": "Virtual Assistant Workflow",
-        "title": "Where it helps most",
-        "text": "The tasks that quietly eat the week, handled consistently.",
+        "title": "Where It Helps Most",
         "items": [
           {
-            "title": "Inbox and scheduling",
-            "text": "Triage email, manage calendars and keep meetings on track."
+            "title": "Lead & Inquiry Handling",
+            "text": "Capture incoming requests, route them to the right owner quickly, and keep follow-ups consistent without manual chasing."
           },
           {
-            "title": "CRM and data entry",
-            "text": "Keep contacts, deals and notes accurate without chasing your team."
+            "title": "CRM & Record Updates",
+            "text": "Keep customer records, pipeline stages, and status notes accurate automatically instead of relying on end-of-day catch-up."
           },
           {
-            "title": "Client onboarding",
-            "text": "Standard steps, reminders and documents sent at the right time."
+            "title": "Client Onboarding & Handoffs",
+            "text": "Move new clients or projects from sign-off to kickoff smoothly with clear checklists, reminders, and shared visibility."
           },
           {
-            "title": "Reporting and reminders",
-            "text": "Regular summaries and nudges so nothing slips through."
+            "title": "Reporting & Follow-Ups",
+            "text": "Pull recurring updates and summaries together reliably so managers and teammates spend time acting on insights rather than compiling them."
           }
         ]
       },
       {
         "k": "process",
+        "id": "how-it-works",
         "eyebrow": "How we work",
         "title": "How It Works",
-        "text": "A simple, transparent process from first call to live results.",
+        "text": "A practical, step-by-step path from messy manual steps to dependable automation.",
         "steps": [
           {
-            "title": "Audit",
-            "text": "We list the tasks that take time and decide what to delegate."
+            "title": "Audit & Scope",
+            "text": "Map the current workflow, spot where time or details get lost, and define what a reliable outcome looks like."
           },
           {
-            "title": "Document",
-            "text": "We write each workflow as simple, repeatable steps."
+            "title": "Architect & Design",
+            "text": "Structure triggers, rules, data handoffs, and exception paths so the workflow handles normal cases cleanly and flags edge cases."
           },
           {
-            "title": "Automate",
-            "text": "We automate the steps that do not need a person."
+            "title": "Build & Connect",
+            "text": "Set up and connect the relevant steps and tools, then test realistic scenarios before turning anything live."
           },
           {
-            "title": "Hand over",
-            "text": "Assistants run the workflow with clear checks and reporting."
+            "title": "Launch & Refine",
+            "text": "Roll out in real operations, verify reliability under daily load, and fine-tune as your process evolves."
           }
         ]
       },
@@ -421,35 +366,38 @@ export const pages: Record<string, PageContent> = {
         "k": "box",
         "title": "What You Get",
         "lead": [
-          "Time back, with a process that does not depend on one person."
+          "Clear deliverables and steady execution designed to stay useful after launch day."
         ],
         "items": [
-          "Documented workflows for your priority tasks",
-          "Automation for the repeatable steps",
-          "Clear quality checks and escalation paths",
-          "A simple weekly report on what was handled"
+          "Documented workflows built around your real process, not brittle one-off hacks",
+          "Fewer manual handoffs and missed follow-ups across daily operations",
+          "Clear visibility and exception handling when human input is needed",
+          "Practical setup and iteration tailored to your team’s pace"
         ]
       },
       {
         "k": "stack"
       },
       {
-        "k": "contact"
+        "k": "contact",
+        "config": "workflow"
       },
       {
         "k": "faq",
+        "title": "Common Questions",
+        "text": "Straight answers on how workflows are scoped, built, and maintained.",
         "items": [
           {
-            "q": "Do I need to change my tools?",
-            "a": "Usually not. We build the workflows around the tools you already use."
+            "q": "How do we know which workflows to automate first?",
+            "a": "We start with high-frequency, rules-clear tasks that take noticeable manual effort and carry low risk if a step needs review."
           },
           {
-            "q": "Who runs the workflows?",
-            "a": "A mix of trained assistants and automation, depending on the task. We agree this with you up front."
+            "q": "What happens when a workflow hits an unusual case or exception?",
+            "a": "Workflows are designed with clear fallback and escalation rules so edge cases route to the right person instead of failing silently."
           },
           {
-            "q": "How fast can we start?",
-            "a": "Most teams start with one or two workflows within a couple of weeks."
+            "q": "How much effort does it take our team to adopt?",
+            "a": "Most workflows are built to work within the tools and habits your team already uses, keeping onboarding straightforward."
           }
         ]
       }
@@ -530,7 +478,8 @@ export const pages: Record<string, PageContent> = {
         "k": "stack"
       },
       {
-        "k": "contact"
+        "k": "contact",
+        "config": "full"
       },
       {
         "k": "faq",
@@ -557,55 +506,63 @@ export const pages: Record<string, PageContent> = {
       {
         "k": "hero",
         "eyebrow": "Playbooks",
-        "title": "Proven growth and automation playbooks, ready to run",
-        "text": "Documented, step-by-step playbooks for the growth and automation work that comes up again and again, so you can move faster with less guesswork.",
-        "cta": true
+        "title": "Proven Growth and Automation Playbooks, Ready to Run",
+        "text": "Start with structured, field-tested playbooks that combine repeatable process steps, templates, and automation, adapted to how your team actually operates.",
+        "cta": true,
+        "ctas": {
+          "primary": "Book a Discovery Call",
+          "secondary": {
+            "label": "See How It Works",
+            "href": "#how-it-works"
+          }
+        }
       },
       {
         "k": "cards",
+        "id": "playbook-includes",
         "eyebrow": "Playbooks",
-        "title": "What a playbook includes",
-        "text": "Everything needed to run the process, not just the theory.",
+        "title": "What a Playbook Includes",
         "items": [
           {
-            "title": "Step-by-step process",
-            "text": "Clear stages, owners and timings from start to finish."
+            "title": "Step-by-Step Process",
+            "text": "A clear sequence of triggers, actions, and handoffs so your team knows what happens at every stage."
           },
           {
-            "title": "Templates and assets",
-            "text": "Ready-to-use scripts, checklists and workflow templates."
+            "title": "Templates & Assets",
+            "text": "Ready-to-use prompts, checklists, message structures, or workflow blueprints that save setup time from day one."
           },
           {
-            "title": "Tool setup guides",
-            "text": "Exactly how to configure the tools involved."
+            "title": "System & Logic Setup",
+            "text": "Practical configuration rules showing how data moves, where decisions happen, and when humans step in."
           },
           {
-            "title": "Measurement",
-            "text": "The metrics to track and what good looks like."
+            "title": "Handoff & Rollout Guide",
+            "text": "Clear guidance for launching smoothly, training teammates, and keeping execution consistent after go-live."
           }
         ]
       },
       {
         "k": "process",
+        "id": "how-it-works",
         "eyebrow": "How we work",
         "title": "How It Works",
-        "text": "A simple, transparent process from first call to live results.",
+        "text": "Pick a proven starting point, fit it to your operation, and put it to work cleanly.",
         "steps": [
           {
             "title": "Choose",
-            "text": "Pick the playbook that fits your goal."
+            "text": "Select the growth or automation playbook that matches your highest-priority bottleneck."
           },
           {
             "title": "Tailor",
-            "text": "We adapt it to your offer, audience and tools."
+            "text": "Adjust steps, fields, rules, and tone to fit your team’s existing process and audience."
           },
           {
             "title": "Implement",
-            "text": "Run it with your team or with our help."
+            "text": "Connect the playbook to your tools and test real scenarios before full rollout."
           },
           {
             "title": "Review",
-            "text": "Check results and refine the next cycle."
+            "text": "Check early results, spot friction points, and refine so the workflow keeps holding up."
           }
         ]
       },
@@ -613,35 +570,38 @@ export const pages: Record<string, PageContent> = {
         "k": "box",
         "title": "What You Get",
         "lead": [
-          "A repeatable way to get results, built for your business."
+          "Practical building blocks and clear documentation designed for real-world adoption."
         ],
         "items": [
-          "A tailored playbook for your priority goal",
-          "Templates, checklists and setup guides",
-          "Optional hands-on implementation support",
-          "A review after the first cycle"
+          "A structured playbook you can roll out without inventing the process from scratch",
+          "Workflows and assets tailored to your real team handoffs and tools",
+          "Clear guardrails and human escalation points for exceptions",
+          "Practical guidance to maintain and improve the setup over time"
         ]
       },
       {
         "k": "stack"
       },
       {
-        "k": "contact"
+        "k": "contact",
+        "config": "playbooks"
       },
       {
         "k": "faq",
+        "title": "Common Questions",
+        "text": "Direct answers on how playbooks are customized, deployed, and maintained.",
         "items": [
           {
-            "q": "Are playbooks generic?",
-            "a": "They start from proven structures, then we tailor them to your business."
+            "q": "How customized is a playbook once we choose it?",
+            "a": "A playbook gives you a proven foundation, and we tailor the steps, rules, and integrations around your actual workflow rather than forcing a rigid copy-paste setup."
           },
           {
-            "q": "Can my team run them without you?",
-            "a": "Yes. They are written so your team can follow them, with support if you want it."
+            "q": "Who is a playbook best suited for?",
+            "a": "Teams that want a faster, clearer starting point for recurring growth or operational tasks without spending weeks designing a process from zero."
           },
           {
-            "q": "Which topics are covered?",
-            "a": "Lead generation, follow-up automation, onboarding and reporting, among others. Ask us about your goal."
+            "q": "How do we keep things accurate after launch?",
+            "a": "We define clear rules and review checkpoints upfront so your team can monitor performance and adjust as needs change."
           }
         ]
       }
@@ -652,71 +612,80 @@ export const pages: Record<string, PageContent> = {
     "blocks": [
       {
         "k": "hero",
-        "eyebrow": "About us",
-        "title": "A small team that blends marketing, AI and automation",
-        "text": "We help businesses grow smarter by connecting performance marketing, automation and clear reporting into one system.",
-        "cta": true
+        "eyebrow": "About Us",
+        "title": "A Small Team That Blends Marketing, AI and Automation",
+        "text": "We help businesses grow smarter by connecting performance marketing, practical AI agents, and dependable automation into one cohesive system.",
+        "cta": true,
+        "ctas": {
+          "primary": "Book a Free Strategy Call",
+          "secondary": {
+            "label": "Explore Our Solutions",
+            "href": "/services"
+          }
+        }
       },
       {
         "k": "box",
-        "eyebrow": "Our approach",
         "title": "Growth You Can Measure",
         "lead": [
-          "Growth should be measurable and sustainable. We start with your goals, build only what moves them, and keep people in control of the work that matters."
+          "Growth shouldn’t require bloated retainers or fragile patchwork tools. We focus on practical systems that save real hours, improve follow-through, and support measurable business outcomes."
         ],
         "body": [
-          "Too many businesses run marketing, tools and processes in separate silos. We bring them together, so leads are captured, followed up and reported on without manual effort.",
-          "Our work spans AI agents, assistant workflows, search and ready-made playbooks, delivered with clear communication from the first call."
+          "By bringing strategy, automation, and execution together under one roof, we remove friction between marketing, operations, and customer touchpoints, starting with clear priorities from day one."
         ]
       },
       {
         "k": "cards",
         "eyebrow": "What we value",
         "title": "The Principles Behind Our Work",
+        "text": "Four standards that guide every recommendation, build, and rollout.",
         "items": [
           {
             "title": "Clarity",
-            "text": "Plain language, honest timelines and no jargon."
+            "text": "Keep systems simple to understand, own, and maintain, never over-engineered for the sake of complexity."
           },
           {
-            "title": "Measurable results",
-            "text": "Every project is tied to numbers you care about."
+            "title": "Measurable Results",
+            "text": "Tie every workflow, agent, or campaign to practical operational impact rather than vanity activity."
           },
           {
-            "title": "Humans in the loop",
-            "text": "Automation supports your team. It does not replace judgement."
+            "title": "Humans in the Loop",
+            "text": "Automate repeatable tasks while keeping clear human oversight for judgment, nuance, and sensitive decisions."
           },
           {
-            "title": "Long-term thinking",
-            "text": "Systems built to keep working after launch."
+            "title": "Long-Term Thinking",
+            "text": "Build workflows and assets designed to keep working reliably as your team and volume grow."
           }
         ]
       },
       {
         "k": "process",
+        "id": "how-it-works",
         "eyebrow": "How we work",
         "title": "From Free Call to Working AI in Four Steps",
+        "text": "A straightforward path from initial scoping to live, tested execution.",
         "steps": [
           {
             "title": "Discover",
-            "text": "We map your team’s repetitive tasks, tools and goals, then pick the automations with the fastest payback."
+            "text": "Review your current workflows, pinpoint repetitive bottlenecks, and define where AI or automation can help most."
           },
           {
             "title": "Design",
-            "text": "We plan each workflow: triggers, data, AI prompts, human checkpoints and how success is measured."
+            "text": "Map out the workflow logic, tool touchpoints, guardrails, and human handoff rules before building."
           },
           {
             "title": "Build & Test",
-            "text": "We build in your tools, test every step with real data and train your team to use it."
+            "text": "Assemble the system, connect your stack, and test realistic scenarios to catch edge cases early."
           },
           {
             "title": "Launch & Improve",
-            "text": "We go live, monitor results and refine the workflows as your business grows."
+            "text": "Put the solution into live use, monitor real-world performance, and refine it as your operations evolve."
           }
         ]
       },
       {
-        "k": "contact"
+        "k": "contact",
+        "config": "about"
       }
     ]
   }

@@ -49,7 +49,7 @@ export function Blog() {
                 <b className="pill2">{b.tag}</b>
               </a>
               <h3>{b.title}</h3>
-              <p>{b.excerpt}</p>
+              {b.excerpt ? <p>{b.excerpt}</p> : null}
               <a href={b.slug} className="rm">
                 Read more <Arrow size={16} />
               </a>

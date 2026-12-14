@@ -24,8 +24,10 @@ export function ProcessSection({
   title,
   text,
   steps,
+  id,
   home: isHome = false,
 }: {
+  id?: string;
   eyebrow: string;
   title: string;
   text?: string;
@@ -33,7 +35,7 @@ export function ProcessSection({
   home?: boolean;
 }) {
   return (
-    <section id={isHome ? "process" : undefined} className="proc">
+    <section id={isHome ? "process" : id} className="proc">
       <div className="wrap center">
         <SectionHead eyebrow={eyebrow} title={title} text={text} />
         {isHome ? (

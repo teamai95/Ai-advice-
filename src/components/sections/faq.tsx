@@ -19,14 +19,24 @@ function FaqList({ items, id, className }: { items: Faq[]; id?: string; classNam
   );
 }
 
-export function FaqSection({ items, home = false }: { items: Faq[]; home?: boolean }) {
+export function FaqSection({
+  items,
+  home = false,
+  title = "Common Questions",
+  text = "Everything you need to know before working with Aii Advice.",
+}: {
+  items: Faq[];
+  home?: boolean;
+  title?: string;
+  text?: string;
+}) {
   return (
     <section id={home ? "faq" : undefined} className={home ? "fq" : "fq pgfq"}>
       <div className="wrap faqg">
         <div className="fl">
           <span className="eyebrow">FAQ</span>
-          <h2>Common Questions</h2>
-          <p className="lead">Everything you need to know before working with Aii Advice.</p>
+          <h2>{title}</h2>
+          <p className="lead">{text}</p>
           <div className="faqimg">
             <FaqArt />
           </div>

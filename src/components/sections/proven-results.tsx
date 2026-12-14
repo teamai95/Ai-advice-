@@ -109,7 +109,7 @@ export function ProvenResults({ children }: { children: ReactNode }) {
               <span className="eyebrow">Proof &amp; results</span>
               <h2>Proven Results</h2>
               <p className="lead">
-                Real outcomes from real projects. We measure success in hours saved and revenue won.
+                Measurable operational improvements backed by real workflows, not vanity metrics.
               </p>
             </div>
             <div className="cstage" id="cs" ref={stageRef}>
